@@ -658,15 +658,12 @@ nav{display:flex;align-items:center;gap:.6rem}
 @keyframes ripple{0%{transform:translate(-50%,-50%) scale(1);opacity:0}15%{opacity:.55}100%{transform:translate(-50%,-50%) scale(1.32);opacity:0}}
 .chakra-col{position:absolute;left:3%;top:12%;bottom:12%;margin:0;padding:0;list-style:none;display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:center;width:22px}
 .chakra-col::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:2px;transform:translateX(-50%);border-radius:2px;background:linear-gradient(0deg,#E53935,#F57C00,#FBC02D,#43A047,#1E88E5,#3949AB,#8E24AA);opacity:.25}
-.chakra-col li{position:relative;width:11px;height:11px;border-radius:50%;background:var(--cc);opacity:.45;box-shadow:0 0 0 0 var(--cc);
   animation:chakraGlow 7s ease-in-out infinite;animation-delay:calc(var(--k) * .7s);animation-play-state:paused}
-@keyframes chakraGlow{0%,100%{opacity:.4;transform:scale(1);box-shadow:0 0 0 0 transparent}12%{opacity:1;transform:scale(1.45);box-shadow:0 0 14px 4px var(--cc)}30%{opacity:.55;transform:scale(1.05)}}
-.hero.live .chakra .aura,.hero.live .chakra .rings i,.hero.live .chakra-col li{animation-play-state:running}
+.hero.live .chakra .aura,.hero.live .chakra .rings i{animation-play-state:running}
 @media (max-width:900px){.chakra-col{left:2%}}
 @media (prefers-reduced-motion:reduce){
   .chakra .aura,.chakra .rings i,.chakra-col li{animation:none}
   .chakra .rings i:nth-child(-n+3){opacity:.18;transform:translate(-50%,-50%) scale(calc(1 + var(--k) * .22))}
-  .chakra-col li{opacity:.8}
 }
 
 /* host card: identity + stats on one row, facts in two columns below */
@@ -771,8 +768,6 @@ header.top{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
   .hero .chip:nth-child(3){display:none}
   .collage{grid-area:photo;width:100%;margin:0;align-self:center}
   .collage .stage{inset:7% 6% 6% 10%}
-  .chakra-col{left:-2%;width:14px}
-  .chakra-col li{width:8px;height:8px}
   .sticker{width:40%;right:-10%;bottom:-8%}
   .leaf-dot{width:18%}
 }
@@ -785,6 +780,35 @@ header.top{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
   .hero .chips{align-self:start}
 }
 @media (max-width:360px){.mbar-amit{display:none}.hero .chip:nth-child(2){display:none}}
+
+/* chakra symbols with energy rising through them */
+.chakra-col{--cs:26px;width:var(--cs);left:2%}
+.chakra-col::before{width:2px;opacity:.35}
+.chakra-col::after{content:"";position:absolute;left:50%;bottom:4px;width:2px;height:22%;transform:translateX(-50%);border-radius:2px;
+  background:linear-gradient(0deg,transparent,#fff,transparent);opacity:0;mix-blend-mode:screen}
+.chakra-col li{position:relative;width:var(--cs);height:var(--cs);opacity:.55;transform:scale(.82);filter:saturate(.8);
+  animation:chakraLight 7s ease-in-out infinite;animation-delay:calc(var(--k) * .7s);animation-play-state:paused}
+.chakra-col li svg{width:100%;height:100%;display:block;overflow:visible}
+.chakra-col li .ch-pet{transform-origin:12px 12px;transform-box:view-box;animation:spin 14s linear infinite;animation-play-state:paused}
+.chakra-col li:nth-child(odd) .ch-pet{animation-direction:reverse}
+@keyframes chakraLight{0%,100%{opacity:.55;transform:scale(.82);filter:saturate(.8) drop-shadow(0 0 0 transparent)}
+  10%{opacity:1;transform:scale(1.35) rotate(25deg);filter:saturate(1.2) drop-shadow(0 0 8px var(--cc)) drop-shadow(0 0 2px var(--cc))}
+  26%{opacity:.85;transform:scale(1);filter:saturate(1) drop-shadow(0 0 4px var(--cc))}}
+.ch-energy{position:absolute;left:50%;bottom:calc(var(--cs) / 2);width:14px;height:14px;margin:0 0 -7px -7px;border-radius:50%;z-index:2;opacity:0;
+  background:radial-gradient(circle,#fff 0%,#fff6 35%,transparent 70%);box-shadow:0 0 14px 6px rgba(255,236,180,.8);
+  animation:energyRise 7s ease-in-out infinite;animation-play-state:paused}
+@keyframes energyRise{
+  0%{bottom:calc(var(--cs) / 2);opacity:0;box-shadow:0 0 14px 6px #E5393599}
+  8%{opacity:1}
+  20%{box-shadow:0 0 16px 7px #FBC02D99}
+  40%{box-shadow:0 0 16px 7px #43A04799}
+  60%{box-shadow:0 0 16px 7px #3949AB99}
+  70%{bottom:calc(100% - var(--cs) / 2);opacity:1;box-shadow:0 0 22px 10px #8E24AAaa}
+  80%,100%{bottom:calc(100% - var(--cs) / 2);opacity:0}}
+.hero.live .chakra-col li,.hero.live .chakra-col li .ch-pet,.hero.live .ch-energy{animation-play-state:running}
+@media (max-width:900px){.chakra-col{--cs:22px}}
+@media (max-width:640px){.chakra-col{--cs:17px;left:-3%}.ch-energy{width:10px;height:10px;margin:0 0 -5px -5px}}
+@media (prefers-reduced-motion:reduce){.chakra-col li,.chakra-col li .ch-pet,.ch-energy{animation:none}.chakra-col li{opacity:.9;transform:none}}
 
 /* ---------- 3D touches ---------- */
 .collage{perspective:1100px}
@@ -881,7 +905,7 @@ header.top{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
           <span class="chip" style="--c:var(--soft-sun)"><b>2 h</b> from Rishikesh</span>
         </div>
       </div>
-      <div class="collage" id="collage"><div class="chakra" aria-hidden="true"><span class="aura"></span><span class="rings"><i style="--k:0;--cc:#E53935"></i><i style="--k:1;--cc:#F57C00"></i><i style="--k:2;--cc:#FBC02D"></i><i style="--k:3;--cc:#43A047"></i><i style="--k:4;--cc:#1E88E5"></i><i style="--k:5;--cc:#3949AB"></i><i style="--k:6;--cc:#8E24AA"></i></span><ol class="chakra-col"><li style="--k:0;--cc:#E53935" title="Root"></li><li style="--k:1;--cc:#F57C00" title="Sacral"></li><li style="--k:2;--cc:#FBC02D" title="Solar plexus"></li><li style="--k:3;--cc:#43A047" title="Heart"></li><li style="--k:4;--cc:#1E88E5" title="Throat"></li><li style="--k:5;--cc:#3949AB" title="Third eye"></li><li style="--k:6;--cc:#8E24AA" title="Crown"></li></ol></div><div class="stage" id="stage">
+      <div class="collage" id="collage"><div class="chakra" aria-hidden="true"><span class="aura"></span><span class="rings"><i style="--k:0;--cc:#E53935"></i><i style="--k:1;--cc:#F57C00"></i><i style="--k:2;--cc:#FBC02D"></i><i style="--k:3;--cc:#43A047"></i><i style="--k:4;--cc:#1E88E5"></i><i style="--k:5;--cc:#3949AB"></i><i style="--k:6;--cc:#8E24AA"></i></span><ol class="chakra-col"><span class="ch-energy"></span><li style="--k:0;--cc:#E53935" title="Root"><svg viewBox="0 0 24 24"><g class="ch-pet" fill="#E53935" fill-opacity=".55"><ellipse cx="12" cy="4.4" rx="2.60" ry="3.6" transform="rotate(0.00 12 12)"/><ellipse cx="12" cy="4.4" rx="2.60" ry="3.6" transform="rotate(90.00 12 12)"/><ellipse cx="12" cy="4.4" rx="2.60" ry="3.6" transform="rotate(180.00 12 12)"/><ellipse cx="12" cy="4.4" rx="2.60" ry="3.6" transform="rotate(270.00 12 12)"/></g><circle cx="12" cy="12" r="5" fill="#E53935"/><circle cx="12" cy="12" r="2.1" fill="#fff" fill-opacity=".85"/></svg></li><li style="--k:1;--cc:#F57C00" title="Sacral"><svg viewBox="0 0 24 24"><g class="ch-pet" fill="#F57C00" fill-opacity=".55"><ellipse cx="12" cy="4.4" rx="2.27" ry="3.6" transform="rotate(0.00 12 12)"/><ellipse cx="12" cy="4.4" rx="2.27" ry="3.6" transform="rotate(60.00 12 12)"/><ellipse cx="12" cy="4.4" rx="2.27" ry="3.6" transform="rotate(120.00 12 12)"/><ellipse cx="12" cy="4.4" rx="2.27" ry="3.6" transform="rotate(180.00 12 12)"/><ellipse cx="12" cy="4.4" rx="2.27" ry="3.6" transform="rotate(240.00 12 12)"/><ellipse cx="12" cy="4.4" rx="2.27" ry="3.6" transform="rotate(300.00 12 12)"/></g><circle cx="12" cy="12" r="5" fill="#F57C00"/><circle cx="12" cy="12" r="2.1" fill="#fff" fill-opacity=".85"/></svg></li><li style="--k:2;--cc:#FBC02D" title="Solar plexus"><svg viewBox="0 0 24 24"><g class="ch-pet" fill="#FBC02D" fill-opacity=".55"><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(0.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(36.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(72.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(108.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(144.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(180.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(216.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(252.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(288.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.36" ry="3.6" transform="rotate(324.00 12 12)"/></g><circle cx="12" cy="12" r="5" fill="#FBC02D"/><circle cx="12" cy="12" r="2.1" fill="#fff" fill-opacity=".85"/></svg></li><li style="--k:3;--cc:#43A047" title="Heart"><svg viewBox="0 0 24 24"><g class="ch-pet" fill="#43A047" fill-opacity=".55"><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(0.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(30.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(60.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(90.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(120.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(150.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(180.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(210.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(240.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(270.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(300.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.14" ry="3.6" transform="rotate(330.00 12 12)"/></g><circle cx="12" cy="12" r="5" fill="#43A047"/><circle cx="12" cy="12" r="2.1" fill="#fff" fill-opacity=".85"/></svg></li><li style="--k:4;--cc:#1E88E5" title="Throat"><svg viewBox="0 0 24 24"><g class="ch-pet" fill="#1E88E5" fill-opacity=".55"><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(0.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(22.50 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(45.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(67.50 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(90.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(112.50 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(135.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(157.50 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(180.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(202.50 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(225.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(247.50 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(270.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(292.50 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(315.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.6" transform="rotate(337.50 12 12)"/></g><circle cx="12" cy="12" r="5" fill="#1E88E5"/><circle cx="12" cy="12" r="2.1" fill="#fff" fill-opacity=".85"/></svg></li><li style="--k:5;--cc:#3949AB" title="Third eye"><svg viewBox="0 0 24 24"><g class="ch-pet" fill="#3949AB" fill-opacity=".55"><ellipse cx="12" cy="4.2" rx="3.2" ry="4.6" transform="rotate(90 12 12)"/><ellipse cx="12" cy="4.2" rx="3.2" ry="4.6" transform="rotate(270 12 12)"/></g><circle cx="12" cy="12" r="5" fill="#3949AB"/><circle cx="12" cy="12" r="2.1" fill="#fff" fill-opacity=".85"/></svg></li><li style="--k:6;--cc:#8E24AA" title="Crown"><svg viewBox="0 0 24 24"><g class="ch-pet" fill="#8E24AA" fill-opacity=".55"><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(0.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(15.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(30.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(45.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(60.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(75.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(90.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(105.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(120.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(135.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(150.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(165.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(180.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(195.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(210.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(225.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(240.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(255.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(270.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(285.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(300.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(315.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(330.00 12 12)"/><ellipse cx="12" cy="4.4" rx="1.10" ry="3.0" transform="rotate(345.00 12 12)"/></g><circle cx="12" cy="12" r="5" fill="#8E24AA"/><circle cx="12" cy="12" r="2.1" fill="#fff" fill-opacity=".85"/></svg></li></ol></div><div class="stage" id="stage">
         <div class="arch-back"></div>
         <div class="arch"><img fetchpriority="high" decoding="async" src="img/music.webp" srcset="img/music-640.webp 640w, img/music.webp 1280w" sizes="(max-width: 700px) 100vw, 640px" alt="A smiling guest in a wool shawl playing a long-necked string instrument on a grassy ridge above forested Himalayan slopes" width="1600" height="1200"></div>
         <div class="sun-dot" aria-hidden="true"></div>
