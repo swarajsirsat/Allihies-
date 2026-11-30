@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFAF3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1428" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Allihies Retreat</title>
 <meta name="description" content="Allihies Retreat: a joyful healing home in the lower Himalayas near Dhanaulti, two hours from Rishikesh. Retreats, healing, farmstay and Workaway.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Allihies Cottage & Camps", "description": "Healing home, cottage and camps among apple orchards near Dhanaulti in the lower Himalayas. Retreats, healing, farmstay and Workaway volunteering.", "address": {"@type": "PostalAddress", "addressLocality": "Phidogi, near Dhanaulti", "addressRegion": "Uttarakhand", "addressCountry": "IN"}, "telephone": "+91 96825 91203", "email": "aks3259@gmail.com", "sameAs": ["https://www.airbnb.co.in/rooms/13683627"], "petsAllowed": true, "checkinTime": "10:00", "checkoutTime": "11:00", "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.66", "reviewCount": "121", "bestRating": "5"}}</script>
@@ -258,23 +262,20 @@ nav .btn{padding:.55rem 1.1rem;font-size:.9rem;box-shadow:0 4px 0 var(--saffron-
 
 
 /* panorama */
-/* panorama: the whole photo in a wide rounded frame, words on the open left side */
-.view{position:relative;display:grid;align-items:end;overflow:hidden;padding-block:0;color:#fff;
-  width:calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px)));max-width:1320px;margin:1.5rem auto;aspect-ratio:16/9;border-radius:var(--r-lg);
-  box-shadow:0 34px 80px -40px rgba(20,12,40,.65)}
-.view-img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;object-position:50% 35%;will-change:transform}
-.view-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,17,40,.78) 0%,rgba(24,17,40,.5) 26%,rgba(24,17,40,0) 50%),linear-gradient(0deg,rgba(24,17,40,.45) 0%,rgba(24,17,40,0) 35%)}
-.view-copy{position:relative;z-index:1;max-width:none;margin:0;padding:clamp(1.5rem,4vw,3.4rem);display:grid;gap:.7rem;width:min(100%,34rem);justify-self:start}
-.view-copy h2{font-size:clamp(1.9rem,3.6vw,3.2rem);max-width:15ch;text-shadow:0 2px 18px rgba(0,0,0,.4)}
-.view-copy p{font-size:1.05rem;line-height:1.6;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.35)}
-.view-badge{position:absolute;z-index:1;left:clamp(1.5rem,4vw,3.4rem);top:clamp(1rem,3vw,1.8rem);font-family:var(--font-hand);font-size:1.05rem;padding:.35rem .9rem;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35)}
-@media (max-width:760px){
-  .view{display:block;aspect-ratio:auto;border-radius:22px;background:#1F1636}
-  .view-img{position:relative;top:0;height:auto;aspect-ratio:16/9;transform:none!important}
-  .view .fog,.view-scrim{display:none}
-  .view-badge{display:none}
-  .view-copy{width:100%;padding:1.3rem 1.2rem 1.5rem}
-}
+/* panorama: a slim strip; the photo drifts slowly like a camera pan */
+.view{position:relative;display:flex;align-items:center;overflow:hidden;padding-block:0;color:#fff;
+  width:calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px)));max-width:1200px;margin:1rem auto;height:clamp(170px,22vw,280px);border-radius:22px;
+  box-shadow:0 24px 60px -36px rgba(20,12,40,.6)}
+.view-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 24%;transform:scale(1.12)}
+section.view.live .view-img{animation:camPan 26s ease-in-out infinite alternate}
+@keyframes camPan{from{transform:scale(1.12) translate(3.5%,1%)}to{transform:scale(1.12) translate(-3.5%,-1%)}}
+.view-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,17,40,.72) 0%,rgba(24,17,40,.35) 45%,rgba(24,17,40,0) 70%)}
+.view-copy{position:relative;z-index:1;margin:0;padding:0 clamp(1.2rem,4vw,2.6rem);display:grid;gap:.35rem;width:auto;justify-self:start}
+.view-copy h2{font-size:clamp(1.35rem,2.6vw,2.1rem);max-width:18ch;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.view-copy p,.view-badge,.view .fog{display:none}
+.view-copy .kicker{font-size:.72rem}
+@media (max-width:640px){.view-copy .kicker{display:none}}
+@media (prefers-reduced-motion:reduce){section.view.live .view-img{animation:none}}
 
 /* stay */
 .duo{position:relative;width:min(100%,460px);justify-self:center;padding-bottom:2rem}
@@ -301,15 +302,16 @@ nav .btn{padding:.55rem 1.1rem;font-size:.9rem;box-shadow:0 4px 0 var(--saffron-
 
 /* gallery */
 .gallery-band{background:var(--soft-sky)}
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:165px;grid-auto-flow:dense;gap:1rem}
-.g-item{position:relative;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:zoom-in;background:var(--card);display:block;min-width:0}
+.gallery{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:.4rem;scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery::-webkit-scrollbar{display:none}
+.g-item{position:relative;flex:0 0 auto;height:clamp(170px,22vw,240px);aspect-ratio:4/3;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--card);scroll-snap-align:start}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .g-item:hover img{transform:scale(1.06)}
-.g-wide{grid-column:span 2}
-.g-tall{grid-row:span 2}
-.g-cap{position:absolute;left:.7rem;bottom:.7rem;right:.7rem;text-align:left;font-family:var(--font-hand);font-size:1.02rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);line-height:1.25}
-@media (max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}}
-@media (max-width:480px){.gallery{grid-auto-rows:140px;gap:.6rem}.g-cap{font-size:.9rem}}
+.g-tall{aspect-ratio:3/4}
+.g-cap{position:absolute;left:.7rem;bottom:.6rem;right:.7rem;text-align:left;font-family:var(--font-hand);font-size:1rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);line-height:1.25}
+.g-nav{display:flex;justify-content:center;gap:.6rem;margin-top:.9rem}
+.g-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.g-nav button:hover{border-color:var(--saffron);color:var(--saffron-ink)}
 .lightbox{position:fixed;inset:0;z-index:50;background:rgba(15,10,30,.92);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lightbox figure{margin:0;display:grid;gap:.8rem;justify-items:center}
@@ -711,6 +713,45 @@ nav{display:flex;align-items:center;gap:.6rem}
   .letter{gap:1.6rem}
   .host{margin-top:1.6rem}
 }
+
+/* ===== mobile polish ===== */
+html{-webkit-text-size-adjust:100%}
+a,button,summary,[role=tab]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+header.top{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.mbar{display:none}
+@media (max-width:640px){
+  header.top.hide{transform:translateY(calc(-100% - env(safe-area-inset-top, 0px)))}
+  .bunting{height:30px}
+  nav .btn{display:none}
+  .wa-float{display:none}
+  .mbar{display:flex;position:fixed;z-index:40;left:0;right:0;bottom:0;gap:.6rem;
+    padding:.6rem max(12px, env(safe-area-inset-right, 0px)) calc(.6rem + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .mbar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;border-radius:999px;font-weight:800;font-size:.98rem;text-decoration:none}
+  .mbar-wa{background:#1FA855;color:#fff}
+  .mbar-wa svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+  .mbar-air{background:var(--saffron);color:#fff}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px))}
+  /* bigger tap targets */
+  .sdot{min-width:44px;min-height:44px;justify-content:center}
+  .foot-grid a{display:block;padding:.5rem 0}
+  .wa-open{display:inline-block;padding:.6rem 0}
+  .tab{min-height:44px}
+  .menu-btn{min-height:44px;padding:.5rem 1.1rem}
+  .copy{min-height:40px;padding:.5rem .9rem}
+  .mobile-menu a{padding:.85rem .4rem}
+  /* readable small text */
+  .host-stats dt,.opt-tag,.s-months,.foot-k,.ccard .k{font-size:.8rem}
+  /* compact directions */
+  .route{gap:.6rem}
+  .route li{grid-template-columns:2.4rem minmax(0,1fr);column-gap:.9rem;row-gap:.15rem;padding:1rem 1.1rem;align-items:start}
+  .route li::before{grid-row:span 2}
+  .route b{font-size:1.1rem}
+  /* menu panel */
+  .mobile-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){header.top,.mbar{transition:none}}
 
 /* ---------- 3D touches ---------- */
 .collage{perspective:1100px}
@@ -1142,13 +1183,12 @@ nav{display:flex;align-items:center;gap:.6rem}
       <div class="head center">
         <span class="kicker">When to come</span>
         <h2>Four seasons, four colours</h2>
-        <p class="lede">Every season feels different here, and the land changes colour with each one. Ask Amit what's happening when you'd like to visit.</p>
       </div>
       <div class="seasons swipe">
-        <article class="season" data-s="spring" style="--c:var(--rani);--soft:var(--soft-pink)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5z"/><circle cx="12" cy="6" r="2.5"/></svg></span><span class="s-months">Mar – May</span><h3>Spring</h3><p>Flowers along the trail, birdsong and the apple orchards coming to life. Warm days and cool, clear nights.</p></article>
-        <article class="season" data-s="monsoon" style="--c:var(--leaf);--soft:var(--soft-leaf)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 17.5 9 3.5 3.5 0 0 1 17 16H7z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg></span><span class="s-months">Jun – Sep</span><h3>Monsoon</h3><p>Everything turns deep green. Mists roll through the valley and streams run along the path. The trail can be slippery, so wear good shoes.</p></article>
-        <article class="season" data-s="autumn" style="--c:var(--saffron);--soft:var(--soft-sun)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span><span class="s-months">Oct – Nov</span><h3>Autumn</h3><p>Fresh, clear air after the rains and long views of the snow peaks. Golden afternoons and the first campfires.</p></article>
-        <article class="season" data-s="winter" style="--c:var(--sky);--soft:var(--soft-sky)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></svg></span><span class="s-months">Dec – Feb</span><h3>Winter</h3><p>Crisp, sunny days, nights near freezing and sometimes snow. Lunch in the sunshine, evenings around the fire.</p></article>
+        <article class="season" data-s="spring" style="--c:var(--rani);--soft:var(--soft-pink)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5z"/><circle cx="12" cy="6" r="2.5"/></svg></span><span class="s-months">Mar – May</span><h3>Spring</h3><p>Flowers, birdsong and apple blossom.</p></article>
+        <article class="season" data-s="monsoon" style="--c:var(--leaf);--soft:var(--soft-leaf)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 17.5 9 3.5 3.5 0 0 1 17 16H7z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg></span><span class="s-months">Jun – Sep</span><h3>Monsoon</h3><p>Deep green hills and drifting mist.</p></article>
+        <article class="season" data-s="autumn" style="--c:var(--saffron);--soft:var(--soft-sun)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span><span class="s-months">Oct – Nov</span><h3>Autumn</h3><p>Clear air and long snow-peak views.</p></article>
+        <article class="season" data-s="winter" style="--c:var(--sky);--soft:var(--soft-sky)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></svg></span><span class="s-months">Dec – Feb</span><h3>Winter</h3><p>Sunny days, cold nights, sometimes snow.</p></article>
       </div>
       <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
     </div>
@@ -1160,10 +1200,10 @@ nav{display:flex;align-items:center;gap:.6rem}
       <div class="head center">
         <span class="kicker">Gallery</span>
         <h2>Moments from the mountain</h2>
-        <p class="lede">Tap any photo to see it larger.</p>
+        <p class="lede">Tap a photo to see it larger.</p>
       </div>
-      <div class="gallery">
-        <button class="g-item g-wide g-tall" type="button" data-i="0" aria-label="Open photo: Chai with a view of the snow peaks">
+      <div class="gallery" id="gal">
+        <button class="g-item g-tall" type="button" data-i="0" aria-label="Open photo: Chai with a view of the snow peaks">
           <img loading="lazy" decoding="async" src="img/peaks.webp" srcset="img/peaks-640.webp 640w, img/peaks.webp 1280w" sizes="(max-width: 700px) 100vw, 640px" alt="Guests and hosts with chai, looking at the snow-capped Himalayas" width="1200" height="675">
           <span class="g-cap">Chai with a view of the snow peaks</span>
         </button>
@@ -1187,7 +1227,7 @@ nav{display:flex;align-items:center;gap:.6rem}
           <img loading="lazy" decoding="async" src="img/meditation.webp" srcset="img/meditation-640.webp 640w, img/meditation.webp 1280w" sizes="(max-width: 700px) 100vw, 640px" alt="A man meditating beneath a rainbow mandala painting" width="1600" height="1200">
           <span class="g-cap">The meditation room</span>
         </button>
-        <button class="g-item g-wide" type="button" data-i="6" aria-label="Open photo: Terraced fields around Dhanaulti">
+        <button class="g-item " type="button" data-i="6" aria-label="Open photo: Terraced fields around Dhanaulti">
           <img loading="lazy" decoding="async" src="img/terraces.webp" srcset="img/terraces-640.webp 640w, img/terraces.webp 1280w" sizes="(max-width: 700px) 100vw, 640px" alt="Green terraced fields and a hillside village in the valleys around Dhanaulti" width="1200" height="803">
           <span class="g-cap">Terraced fields around Dhanaulti</span>
         </button>
@@ -1199,11 +1239,12 @@ nav{display:flex;align-items:center;gap:.6rem}
           <img loading="lazy" decoding="async" src="img/tent.webp" srcset="img/tent-640.webp 640w, img/tent.webp 1280w" sizes="(max-width: 700px) 100vw, 640px" alt="A cozy camp room with colourful floral blankets" width="1600" height="1200">
           <span class="g-cap">Inside a camp room</span>
         </button>
-        <button class="g-item g-wide" type="button" data-i="9" aria-label="Open photo: Villages across the valley">
+        <button class="g-item " type="button" data-i="9" aria-label="Open photo: Villages across the valley">
           <img loading="lazy" decoding="async" src="img/valley.webp" srcset="img/valley-640.webp 640w, img/valley.webp 1280w" sizes="(max-width: 700px) 100vw, 640px" alt="Hillside villages and terraced farms across a green valley" width="1152" height="771">
           <span class="g-cap">Villages across the valley</span>
         </button>
       </div>
+      <div class="g-nav"><button type="button" id="g-prev" aria-label="Previous photos">‹</button><button type="button" id="g-next" aria-label="Next photos">›</button></div>
     </div>
   </section>
 
@@ -1248,7 +1289,7 @@ nav{display:flex;align-items:center;gap:.6rem}
       <div class="head">
         <span class="kicker">Getting here</span>
         <h2>The last part is a walk through the orchards</h2>
-        <p class="lede">The cottage sits below the road, reached by a beautiful mountain trail. Many guests say the walk is a highlight of their stay. We'll help you plan the journey from wherever you are.</p>
+        <p class="lede">A beautiful 20-minute trail leads down from the road. Guests call it a highlight, and we'll help you plan the way.</p>
       </div>
       <ol class="route">
         <li style="--c:var(--peacock)"><b>Reach Dhanaulti</b><span>About 2 hours from Rishikesh via Chamba, or from Dehradun via Mussoorie. About 6 hours from Delhi.</span></li>
@@ -1311,6 +1352,11 @@ nav{display:flex;align-items:center;gap:.6rem}
     </div>
   </section>
 </main>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a class="mbar-wa" href="https://wa.me/919682591203?text=Namaste%20Amit%2C%20I%20found%20Allihies%20and%20would%20love%20to%20know%20more." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp Amit</a>
+  <a class="mbar-air" href="https://www.airbnb.co.in/rooms/13683627" target="_blank" rel="noopener">Book on Airbnb ↗</a>
+</nav>
 
 <a class="wa-float" href="https://wa.me/919682591203?text=Namaste%20Amit%2C%20I%20found%20Allihies%20and%20would%20love%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat with Amit on WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2 3.8 4.5 4.5l1-1.2 1.8.8c-.3 1.3-1.4 1.9-2.6 1.6-2.8-.7-5-2.9-5.6-5.7-.2-1.2.4-2.3 1.6-2.6l.8 1.8z" fill="currentColor" stroke="none"/></svg>
@@ -1520,7 +1566,7 @@ function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
     var b = sec.getBoundingClientRect(), vh = innerHeight;
     if (b.bottom < 0 || b.top > vh) return;
     var prog = (b.top + b.height / 2 - vh / 2) / (vh / 2 + b.height / 2);
-    img.style.transform = 'translateY(' + (prog * 3.5) + '%)';
+    /* pan handled in CSS */
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
@@ -1657,6 +1703,39 @@ function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   var card = document.querySelector('.season[data-s="' + k + '"]'); if (!card) return;
   card.classList.add('now');
   var b = document.createElement('span'); b.className = 's-now'; b.textContent = 'Now'; card.appendChild(b);
+})();
+
+/* phones: header slides away while scrolling down, comes back on scroll up */
+(function () {
+  var head = document.querySelector('header.top'), menu = document.getElementById('mobile-menu'); if (!head) return;
+  var mq = matchMedia('(max-width: 640px)'), lastY = scrollY, ticking = false;
+  function update() {
+    ticking = false;
+    var y = scrollY, d = y - lastY;
+    if (!mq.matches || y < 160 || (menu && !menu.hidden)) head.classList.remove('hide');
+    else if (d > 8) head.classList.add('hide');
+    else if (d < -8) head.classList.remove('hide');
+    if (Math.abs(d) > 8 || y < 160) lastY = y;
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+})();
+
+/* gallery row: glides on by itself while on screen, pauses when touched */
+(function () {
+  var g = document.getElementById('gal'); if (!g) return;
+  var timer = null, held = false;
+  function step(dir) {
+    var item = g.querySelector('.g-item'); var w = item ? item.getBoundingClientRect().width + 12 : 300;
+    if (dir > 0 && g.scrollLeft + g.clientWidth >= g.scrollWidth - 4) g.scrollTo({ left: 0 });
+    else g.scrollBy({ left: dir * w });
+  }
+  document.getElementById('g-next').addEventListener('click', function () { step(1); });
+  document.getElementById('g-prev').addEventListener('click', function () { step(-1); });
+  ['pointerenter', 'touchstart', 'focusin'].forEach(function (ev) { g.addEventListener(ev, function () { held = true; }, { passive: true }); });
+  ['pointerleave', 'focusout'].forEach(function (ev) { g.addEventListener(ev, function () { held = false; }); });
+  function start() { if (still || timer) return; timer = setInterval(function () { if (!held && !document.hidden) step(1); }, 3500); }
+  function stop() { clearInterval(timer); timer = null; }
+  Director.add(document.getElementById('gallery'), start, stop);
 })();
 
 /* mobile menu */
