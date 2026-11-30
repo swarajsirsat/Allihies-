@@ -36,7 +36,7 @@ All of these are in `index.html`. Search for the text you want to change.
 | Workaway | `<!-- WORKAWAY -->` |
 | Reviews | `rv-wall` |
 | Directions and questions | `<!-- ROUTE -->` |
-| Phone, WhatsApp, email | `917895537440` and `aks3259@gmail.com` |
+| Phone, WhatsApp, email | `919682591203` and `aks3259@gmail.com` |
 | Airbnb link | `airbnb.co.in/rooms/13683627` |
 
 **Replacing a photo:** save it as WebP under the same name in `img/`: about 1280 px wide as `name.webp`, plus a 640 px copy as `name-640.webp` (squoosh.app converts photos for free). Photos lower on the page load only when visitors scroll to them.
