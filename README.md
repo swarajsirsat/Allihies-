@@ -8,7 +8,7 @@ It is plain HTML, CSS and JavaScript: no build step, no frameworks, nothing to i
 
 ```
 index.html   the whole site: content, styles (in <style>) and scripts (in <script>)
-img/         photos; each has a large version (name.jpg) and a phone version (name-800.jpg)
+img/         photos in WebP; each has a large version (name.webp, 1280 px) and a phone version (name-640.webp)
 README.md    this file
 ```
 
@@ -39,7 +39,7 @@ All of these are in `index.html`. Search for the text you want to change.
 | Phone, WhatsApp, email | `917895537440` and `aks3259@gmail.com` |
 | Airbnb link | `airbnb.co.in/rooms/13683627` |
 
-**Replacing a photo:** save the new photo under the same file name in `img/` (about 1600 px wide), plus a copy about 800 px wide as `name-800.jpg`.
+**Replacing a photo:** save it as WebP under the same name in `img/`: about 1280 px wide as `name.webp`, plus a 640 px copy as `name-640.webp` (squoosh.app converts photos for free). Photos lower on the page load only when visitors scroll to them.
 
 ## Sections, top to bottom
 
