@@ -301,7 +301,7 @@ nav .btn{padding:.55rem 1.1rem;font-size:.9rem;box-shadow:0 4px 0 var(--saffron-
 
 /* gallery */
 .gallery-band{background:var(--soft-sky)}
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;grid-auto-flow:dense;gap:1rem}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:165px;grid-auto-flow:dense;gap:1rem}
 .g-item{position:relative;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:zoom-in;background:var(--card);display:block;min-width:0}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .g-item:hover img{transform:scale(1.06)}
@@ -362,7 +362,9 @@ nav .btn{padding:.55rem 1.1rem;font-size:.9rem;box-shadow:0 4px 0 var(--saffron-
 .mentions li{font-size:.84rem;padding:.25rem .65rem;border-radius:999px;border:1.5px solid var(--c);font-variant-numeric:tabular-nums}
 .mentions b{color:var(--c)}
 /* faq */
-.faq{max-width:780px;margin:0 auto;display:grid;gap:.7rem}
+.faq{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 1rem;align-items:start}
+.faq .sub-head{grid-column:1 / -1}
+@media (max-width:760px){.faq{grid-template-columns:1fr}}
 .faq .sub-head{margin-bottom:0}
 .faq-note{text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:.8rem}
 .faq details{background:var(--card);border-radius:18px;padding:0 1.3rem;border:1px solid var(--line)}
@@ -673,6 +675,43 @@ nav{display:flex;align-items:center;gap:.6rem}
 @media (max-width:640px){.host-facts{grid-template-columns:1fr}}
 @media (max-width:480px){.host-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* ===== shorter page ===== */
+.rv-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem 2rem;margin-bottom:1.8rem}
+.rv-bar-copy{display:grid;gap:.5rem}
+.rv-score{display:flex;align-items:center;gap:.9rem;padding:.8rem 1.2rem;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.rv-score b{font-family:var(--font-display);font-weight:400;font-size:2.6rem;line-height:1}
+.rv-score p{font-size:.88rem;color:var(--muted)}
+.rv-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.rv-row .note{margin:0;transform:none}
+.rv-row .note p{font-size:.98rem}
+.rv-cta{display:flex;justify-content:center;margin-top:1.6rem}
+@media (max-width:1000px){.rv-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.swipe-hint{display:none}
+#healing .wrap > *,.tab-panel,.heal-top > *{min-width:0}
+@media (max-width:640px){
+  .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem!important;
+    margin-left:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding:.3rem max(16px, env(safe-area-inset-right, 0px)) .8rem max(16px, env(safe-area-inset-left, 0px));scrollbar-width:none;overscroll-behavior-x:contain}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe > *{flex:0 0 80%;min-width:0;scroll-snap-align:start;grid-column:auto!important}
+  .swipe-hint{display:block;text-align:right;font-family:var(--font-hand);font-size:.95rem;color:var(--muted);margin:.1rem 0 0}
+  .hc-grid.swipe .hc{display:grid}
+  /* paths: compact 2x2 */
+  .paths{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.7rem}
+  .path{padding:1.1rem .9rem 1rem;gap:.35rem}
+  .path p,.path .q{display:none}
+  .portal{width:76px;height:76px}
+  .path .portal .icon{width:34px;height:34px}
+  .path h3{font-size:1.1rem}
+  .path .go{font-size:.82rem}
+  /* tighter spacing everywhere */
+  section{padding-block:3rem}
+  .head{margin-bottom:1.6rem}
+  .mandala-wrap{max-width:260px}
+  .letter{gap:1.6rem}
+  .host{margin-top:1.6rem}
+}
+
 /* ---------- 3D touches ---------- */
 .collage{perspective:1100px}
 .stage{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(5deg) rotateY(-12deg);animation:float3d 9s ease-in-out infinite}
@@ -845,9 +884,8 @@ nav{display:flex;align-items:center;gap:.6rem}
       </div>
       <article class="paper">
         <span class="kicker" style="color:var(--rani-ink)">A letter from Amit</span>
-        <p>Life is supposed to be fun and a lot of learning. It is not about sadness. Pain, yes, at times, because pain itself is learning, and strength too.</p>
         <p>They say I heal, but I say it is you who have the power to heal yourself. True healers just show you the way: a little push, a little sight, a little wisdom.</p>
-        <p>Here there is no religion, no nationality, no difference between people. You don't come here as a guest. You come to your own home and a larger family. All I ask is that you come with love in your soul and an open mind.</p>
+        <p>Here there is no religion, no nationality, no difference between people. You don't come here as a guest. You come to your own home and a larger family.</p>
         <p>I am a healer, yes, but more than anything else I am your friend.</p>
         <p class="sign">Light and love, Amit<small>Founder · counsellor, mountaineer and traveller</small></p>
       </article>
@@ -864,12 +902,7 @@ nav{display:flex;align-items:center;gap:.6rem}
           <div><dt>Avg. rating</dt><dd>4.54</dd></div>
           <div><dt>Response</dt><dd>100%</dd></div>
         </dl>
-        <ul class="host-facts">
-          <li>Semi-professional mountaineer who has walked the length of the Himalayas</li>
-          <li>Relationship counsellor who has worked with refugees and the Tibetan Government-in-Exile</li>
-          <li>Time in Himalayan monasteries, cut-off mountain villages, Canada and Ireland</li>
-          <li>His most useless skill? "Nothing is useless, everything is of use."</li>
-        </ul>
+
       </div>
     </div>
   </section>
@@ -896,7 +929,7 @@ nav{display:flex;align-items:center;gap:.6rem}
         <span class="tab-pill" aria-hidden="true"></span>
       </div>
       <div class="tab-panel" role="tabpanel" id="panel-heal" aria-labelledby="tab-heal">
-        <div class="hc-grid">
+        <div class="hc-grid swipe">
         <article class="hc" style="--c:var(--rani);--soft:var(--soft-pink)">
           <span class="hc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
           <span class="hc-tag">The mind</span>
@@ -948,7 +981,7 @@ nav{display:flex;align-items:center;gap:.6rem}
       </aside>
       </div>
       <div class="tab-panel" role="tabpanel" id="panel-retreat" aria-labelledby="tab-retreat" hidden>
-        <div class="hc-grid">
+        <div class="hc-grid swipe">
           <article class="hc" style="--c:var(--peacock);--soft:var(--soft-teal)">
             <span class="hc-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v5M7 20l5-4 5 4M5 13c2 1 4.5 1.5 7 0 2.5 1.5 5 1 7 0"/></svg></span>
             <span class="hc-tag">Buddhist · Zen · Vipassana</span>
@@ -1028,6 +1061,7 @@ nav{display:flex;align-items:center;gap:.6rem}
             <li><b>Fire pit</b>, barbecue and fenced garden</li>
             <li><b>Books, art and sketching</b> materials to use</li>
             <li><b>Pets welcome</b>: meet our dogs Golu, Kulfi and Bilo</li>
+            <li><b>Treks</b> to Nag Tibba, Harsil and Gangotri with local guides</li>
           </ul>
           <div class="btns">
             <a class="btn sun" href="https://www.airbnb.co.in/rooms/13683627" target="_blank" rel="noopener">See dates on Airbnb ↗</a>
@@ -1036,17 +1070,14 @@ nav{display:flex;align-items:center;gap:.6rem}
         </div>
       </div>
 
-      <div class="daystrip">
-        <span class="kicker">A day at Allihies</span>
-        <ol class="day compact"><li class="moment" style="--c:#F5B04A"><span class="orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 7v3M6 10l2 2M18 10l-2 2"/></svg></span><b>Sunrise</b><span>worth waking for</span></li><li class="moment" style="--c:var(--saffron)"><span class="orb" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span><b>Morning</b><span>yoga, chai, breakfast</span></li><li class="moment" style="--c:var(--leaf)"><span class="orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V10M12 10c0-4 3-6 7-6 0 4-3 6-7 6zM12 13c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span><b>Midday</b><span>a little farm work</span></li><li class="moment" style="--c:var(--peacock)"><span class="orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg></span><b>Afternoon</b><span>read, paint, walk</span></li><li class="moment" style="--c:var(--rani)"><span class="orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z"/></svg></span><b>Evening</b><span>campfire &amp; music</span></li><li class="moment" style="--c:var(--night-1)"><span class="orb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg></span><b>Night</b><span>a sky full of stars</span></li></ol>
-      </div>
 
-      <div class="head center" style="margin:4.5rem auto 2rem">
+
+      <div class="head center" style="margin:3.5rem auto 1.6rem">
         <span class="kicker">Ways to stay</span>
         <h2>Choose how you'd like to be here</h2>
         <p class="lede">Every stay is personal. Write to Amit and he'll help shape it around what you've come to experience.</p>
       </div>
-      <div class="options">
+      <div class="options swipe">
         <article class="opt" style="--c:var(--rani);--soft:var(--soft-pink)">
           <span class="opt-tag">Most popular</span>
           <h3>Airbnb stay</h3>
@@ -1078,13 +1109,9 @@ nav{display:flex;align-items:center;gap:.6rem}
           <a class="opt-go" href="#contact">Talk to Amit →</a>
         </article>
       </div>
+      <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
 
-      <div class="stay-extra">
-        <article class="rcard" style="--c:var(--leaf);background:var(--soft-leaf)"><span class="tag" style="color:var(--ink)">Straight from the farm</span><h3>Mountain food</h3><p>Fresh, home-style meals from our cook and vegetable garden. Taste real mountain food, or a taste of home: just guide the cook.</p></article>
-        <article class="rcard" style="--c:var(--sky);background:var(--soft-sky)"><span class="tag" style="color:var(--ink)">With local guides</span><h3>Treks &amp; excursions</h3><p>Trails start right from the land. Longer trips go to hidden villages and valleys:</p>
-          <div class="places" style="margin-top:.3rem"><span class="place" style="--c:var(--sky)">Nag Tibba</span><span class="place" style="--c:var(--peacock)">Old Mussoorie</span><span class="place" style="--c:var(--rani)">Uttarkashi</span><span class="place" style="--c:var(--saffron)">Harsil</span><span class="place" style="--c:var(--leaf)">Gangotri</span></div></article>
-        <article class="rcard" style="--c:var(--rani);background:var(--soft-pink)"><span class="tag" style="color:var(--ink)">Looked after</span><h3>Amit &amp; Diwan</h3><p>Guests always mention the warm care of Amit and of Diwan, our caretaker, from the first message to check-out.</p></article>
-      </div>
+
     </div>
   </section>
 
@@ -1117,12 +1144,13 @@ nav{display:flex;align-items:center;gap:.6rem}
         <h2>Four seasons, four colours</h2>
         <p class="lede">Every season feels different here, and the land changes colour with each one. Ask Amit what's happening when you'd like to visit.</p>
       </div>
-      <div class="seasons">
+      <div class="seasons swipe">
         <article class="season" data-s="spring" style="--c:var(--rani);--soft:var(--soft-pink)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-7"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5zm0 0c3 0 5-2 5-5-3 0-5 2-5 5z"/><circle cx="12" cy="6" r="2.5"/></svg></span><span class="s-months">Mar – May</span><h3>Spring</h3><p>Flowers along the trail, birdsong and the apple orchards coming to life. Warm days and cool, clear nights.</p></article>
         <article class="season" data-s="monsoon" style="--c:var(--leaf);--soft:var(--soft-leaf)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 17.5 9 3.5 3.5 0 0 1 17 16H7z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg></span><span class="s-months">Jun – Sep</span><h3>Monsoon</h3><p>Everything turns deep green. Mists roll through the valley and streams run along the path. The trail can be slippery, so wear good shoes.</p></article>
         <article class="season" data-s="autumn" style="--c:var(--saffron);--soft:var(--soft-sun)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/></svg></span><span class="s-months">Oct – Nov</span><h3>Autumn</h3><p>Fresh, clear air after the rains and long views of the snow peaks. Golden afternoons and the first campfires.</p></article>
         <article class="season" data-s="winter" style="--c:var(--sky);--soft:var(--soft-sky)"><span class="s-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></svg></span><span class="s-months">Dec – Feb</span><h3>Winter</h3><p>Crisp, sunny days, nights near freezing and sometimes snow. Lunch in the sunshine, evenings around the fire.</p></article>
       </div>
+      <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
     </div>
   </section>
 
@@ -1189,96 +1217,28 @@ nav{display:flex;align-items:center;gap:.6rem}
   <!-- REVIEWS -->
   <section id="reviews">
     <div class="wrap">
-      <div class="rv-head">
-        <div class="rv-head-copy">
+      <div class="rv-bar">
+        <div class="rv-bar-copy">
           <span class="kicker">Reviews</span>
           <h2>Loved by guests and volunteers</h2>
-          <p class="lede">121 Airbnb reviews, and four out of five give five stars. Families, friends, artists and seekers from India and abroad, plus volunteers who came for a week and stayed for months.</p>
-          <div class="rv-stats">
-            <span><b>4.66</b> on Airbnb</span><span><b>79%</b> five-star</span><span><b>84</b> praise the hospitality</span>
-          </div>
         </div>
-        <figure class="fquote">
-          <span class="fq-ring" aria-hidden="true"></span>
-          <span class="fq-mark" aria-hidden="true">“</span>
-          <blockquote><p>Just out of one's dreams. The location is stunning and the trek walk to the property is one to behold. I feel we need more places like this.</p></blockquote>
-          <figcaption><span class="stars">★★★★★</span>Beena · Airbnb guest</figcaption>
-        </figure>
-      </div>
-      <div class="rating-grid">
-        <aside class="rating-card">
-          <div class="rating-top">
-            <span class="big-score">4.66</span>
-            <div><span class="stars-lg" aria-hidden="true">★★★★★</span><p><b>121 reviews</b> on Airbnb</p></div>
-          </div>
-          <ul class="host-badges">
-            <li>🏅 Superhost</li><li>10 years hosting</li><li>Replies within an hour</li>
-          </ul>
-          <div class="bars" aria-label="Rating breakdown">
-            <div class="bar"><span>5★</span><i style="--w:79%"></i><b>79%</b></div>
-            <div class="bar"><span>4★</span><i style="--w:17%"></i><b>17%</b></div>
-            <div class="bar"><span>3★</span><i style="--w:1%"></i><b>1%</b></div>
-            <div class="bar"><span>2★</span><i style="--w:1%"></i><b>1%</b></div>
-            <div class="bar"><span>1★</span><i style="--w:3%"></i><b>3%</b></div>
-          </div>
-          <dl class="cats">
-            <div><dt>Communication</dt><dd>4.8</dd></div>
-            <div><dt>Location</dt><dd>4.8</dd></div>
-            <div><dt>Accuracy</dt><dd>4.6</dd></div>
-            <div><dt>Check-in</dt><dd>4.6</dd></div>
-            <div><dt>Value</dt><dd>4.6</dd></div>
-            <div><dt>Cleanliness</dt><dd>4.4</dd></div>
-          </dl>
-          <div class="mentions">
-            <p class="mentions-k">Guests mention</p>
-            <ul>
-              <li style="--c:var(--rani)">Hospitality <b>84</b></li><li style="--c:var(--peacock)">Location <b>59</b></li><li style="--c:var(--sky)">View <b>54</b></li><li style="--c:var(--saffron)">Getting around <b>39</b></li><li style="--c:var(--leaf)">Hiking <b>17</b></li><li style="--c:var(--rani)">Comfort <b>8</b></li><li style="--c:var(--peacock)">Family <b>6</b></li><li style="--c:var(--saffron)">Pets <b>5</b></li>
-            </ul>
-          </div>
-          <a class="btn sun" href="https://www.airbnb.co.in/rooms/13683627" target="_blank" rel="noopener" style="justify-content:center">Read all reviews on Airbnb ↗</a>
-        </aside>
-        <div class="rv-side">
-          <div class="filters" role="group" aria-label="Filter reviews by topic">
-            <button class="fchip on" type="button" data-f="all" aria-pressed="true">All</button>
-            <button class="fchip" type="button" data-f="views" aria-pressed="false">🏔️ Views</button>
-            <button class="fchip" type="button" data-f="trek" aria-pressed="false">🥾 The trek</button>
-            <button class="fchip" type="button" data-f="food" aria-pressed="false">🍲 Food</button>
-            <button class="fchip" type="button" data-f="care" aria-pressed="false">🤝 Amit &amp; Diwan</button>
-            <button class="fchip" type="button" data-f="pets" aria-pressed="false">🐕 Pets</button>
-            <button class="fchip" type="button" data-f="peace" aria-pressed="false">🪷 Peace &amp; healing</button>
-          </div>
-          <div class="rv-wall" id="rv-wall">
-          <figure class="note rv" data-tags="care pets food" style="--soft:var(--soft-sky);--t:-.8deg"><span class="stars">★★★★★</span><p>“Amit ji was an exceptional host. A special mention to Diwan ji, the caretaker, whose kindness and amazing organic cooking made our stay truly pleasant. Three very loving dogs, Golu, Kulfi and Bilo. It felt less like a rental and more like a home.”</p><footer>Shreyas · Airbnb, May 2026</footer></figure>
-          <figure class="note rv" data-tags="peace views food" style="--soft:var(--soft-pink);--t:.7deg"><span class="stars">★★★★★</span><p>“The stay, views, food and the staff here I'd say 5 on 5. If you are looking for nature and disconnection from the outside world, don't think twice. This place is a stage to reset oneself.”</p><footer>Anusha · Airbnb, May 2026</footer></figure>
-          <figure class="note rv" data-tags="trek views food" style="--soft:var(--soft-leaf);--t:-.4deg"><span class="stars">★★★★★</span><p>“The trail is one of the highlights of the place. The whole valley looks beautiful during this trek. Sitting and reading in the veranda with the Himalayan cool breeze embracing you is an experience by itself.”</p><footer>Tejaswini · Airbnb, May 2026</footer></figure>
-          <figure class="note rv" data-tags="trek peace" style="--soft:var(--soft-sun);--t:.9deg"><span class="stars">★★★★★</span><p>“Just a 1 km trek down from the main road, away from the crowds and chaos. No traffic, no noise, just mountains, fresh air and peaceful mornings. Sometimes the best places are the ones you have to walk a little extra to find.”</p><footer>Shruti · Airbnb, Nov 2026</footer></figure>
-          <figure class="note rv" data-tags="peace care" style="--soft:var(--soft-teal);--t:-.6deg"><span class="stars">★★★★★</span><p>“You don't need a guided meditation podcast as this place does it for you. The place is as positive and healing as it says in the description.”</p><footer>Akriti · Airbnb, Nov 2019</footer></figure>
-          <figure class="note rv" data-tags="peace food" style="--soft:var(--soft-sky);--t:.5deg"><span class="stars">★★★★★</span><p>“One of the most beautiful places I have experienced in the Garhwal Himalayas, an offbeat place where you can come to experience silence, solitude and nature at its best. The food was great and healthy, mostly from the vegetable farm here.”</p><footer>Daniele · Airbnb, Nov 2024</footer></figure>
-          <figure class="note rv" data-tags="care trek" style="--soft:var(--soft-pink);--t:-.8deg"><span class="stars">★★★★★</span><p>“Amit was very clear with instructions and Diwan ji was so hospitable that we wanted to extend our stay. The trek to the place was great with amazing views.”</p><footer>Rupali · Airbnb, Jun 2026</footer></figure>
-          <figure class="note rv" data-tags="peace pets" style="--soft:var(--soft-leaf);--t:.7deg"><span class="stars">★★★★★</span><p>“That was the best and spiritual experience. I visited with two dogs and for them it was a great place. It's a simple living kind of place where you can meet yourself and ignore the rat race of the city.”</p><footer>Deepa · Airbnb, Apr 2026</footer></figure>
-          <figure class="note rv" data-tags="peace care" style="--soft:var(--soft-sun);--t:-.4deg"><span class="stars">★★★★★</span><p>“The perfect offbeat retreat for creativity, relaxation and warm hospitality. After a bamboo workshop, Amit went above and beyond by providing bamboo and tools so we could continue crafting.”</p><footer>Amrita · Airbnb, Dec 2024</footer></figure>
-          <figure class="note rv" data-tags="views trek food" style="--soft:var(--soft-teal);--t:.9deg"><span class="stars">★★★★★</span><p>“Mountains and farms surrounding the property and stunning views of the Gangotri Himalayas. I feel the trek, even though it's just 20 minutes, is one of the reasons why you should come here.”</p><footer>Beena · Airbnb, Sep 2022</footer></figure>
-          <figure class="note rv" data-tags="trek peace" data-more style="--soft:var(--soft-pink);--t:-.6deg"><span class="stars">★★★★★</span><p>“The trek to reach the property is definitely a bit challenging, but every step is worth it. A level of peace and tranquillity that's hard to find.”</p><footer>Jatin · Airbnb, Jun 2026</footer></figure>
-          <figure class="note rv" data-tags="pets peace" data-more style="--soft:var(--soft-sky);--t:.5deg"><span class="stars">★★★★★</span><p>“Heavenly abode in the lap of the Himalayas. Immersive rural mountain experience. Had a great time with the pets there. Artistic place with books and poems.”</p><footer>Nikita · Airbnb, Apr 2026</footer></figure>
-          <figure class="note rv" data-tags="food" data-more style="--soft:var(--soft-leaf);--t:-.8deg"><span class="stars">★★★★★</span><p>“The cook here is amazing. Every meal was made with fresh, organic veggies and tasted like home. Locals around are super friendly and welcoming.”</p><footer>Ajay · Airbnb, Jun 2025</footer></figure>
-          <figure class="note rv" data-tags="care food" data-more style="--soft:var(--soft-sun);--t:.7deg"><span class="stars">★★★★★</span><p>“The property is absolutely beautiful, surrounded by nature, and the food was delicious throughout our stay. The caretaker, Diwan ji, was very kind, welcoming and always ready to help.”</p><footer>Vijit · Airbnb, Jul 2026</footer></figure>
-          <figure class="note rv" data-tags="pets food care" data-more style="--soft:var(--soft-pink);--t:-.4deg"><span class="stars">★★★★★</span><p>“I brought my dog along, and the space was wonderfully pet-friendly. The host was super responsive, warm and full of positive energy.”</p><footer>Preeti · Airbnb, May 2025</footer></figure>
-          <figure class="note rv" data-tags="views" data-more style="--soft:var(--soft-teal);--t:.9deg"><span class="stars">★★★★★</span><p>“Mr. Amit was very responsive right from the booking and guided us to reach the stay. We enjoyed star gazing, which is beautiful from down there.”</p><footer>Rajaram · Airbnb, Dec 2025</footer></figure>
-          <figure class="note rv" data-tags="trek views" data-more style="--soft:var(--soft-sky);--t:-.6deg"><span class="stars">★★★★★</span><p>“A hidden gem tucked away from the usual tourist trails. The journey to the property is a refreshing escape in itself, surrounded by lush greenery and vibrant flowers.”</p><footer>Abhishek · Airbnb, May 2024</footer></figure>
-          <figure class="note rv" data-tags="food peace" data-more style="--soft:var(--soft-leaf);--t:.5deg"><span class="stars">★★★★★</span><p>“The sun hits the place at around 10:30 in the morning. Lunch in the sunshine was among the best moments of our stay. If you're planning to stay at one place and relax for a few days, this is exactly the place.”</p><footer>Ankush · Airbnb, Dec 2021</footer></figure>
-          <figure class="note rv" data-tags="food care" data-more style="--soft:var(--soft-sun);--t:-.8deg"><span class="stars">★★★★★</span><p>“Peaceful stay, amazing home-cooked food, and the best natural adventure for us and our kids. Safe, beautiful, and so relaxing.”</p><footer>Tarannum · Airbnb, Nov 2026</footer></figure>
-          <figure class="note rv" data-tags="views care" data-more style="--soft:var(--soft-pink);--t:.7deg"><span class="stars">★★★★★</span><p>“The location is the biggest highlight, tucked away from the main road with beautiful views. Amit gave us much insight about nearby treks and beautiful places.”</p><footer>Deepanshu · Airbnb, Aug 2026</footer></figure>
-          </div>
-          <div class="rv-more"><button class="btn line" type="button" id="rv-more">Show more reviews</button></div>
+        <div class="rv-score">
+          <b>4.66</b>
+          <div><span class="stars-lg" aria-hidden="true">★★★★★</span><p>121 Airbnb reviews · Superhost · 79% five-star</p></div>
         </div>
       </div>
-
-      <h3 class="sub-head">From Workaway volunteers</h3>
-      <div class="love">
-        <figure class="note" style="--soft:var(--soft-sun);--t:-1.2deg"><span class="stars">★★★★★</span><p>“A rare place on Earth. For people who want to cure their soul and learn how to be happier, from the inside.”</p><footer>Matteo · Workaway</footer></figure>
-        <figure class="note" style="--soft:var(--soft-teal);--t:1deg"><span class="stars">★★★★★</span><p>“Lovely home in the mountains, simple life, beautiful sunsets, breathtaking sunrise, lots of chai and delicious homemade food.”</p><footer>Bernardo · Workaway</footer></figure>
-        <figure class="note" style="--soft:var(--soft-pink);--t:-.6deg"><span class="stars">★★★★★</span><p>“I learned that loving someone isn't about making them feel comfortable. It's about helping them grow outside that comfort zone.”</p><footer>Wency · Workaway</footer></figure>
+      <div class="rv-row swipe">
+        <figure class="note rcq" style="--soft:var(--soft-sun)"><span class="stars">★★★★★</span><p>“The stay, views, food and the staff, I'd say 5 on 5. This place is a stage to reset oneself.”</p><footer>Anusha · Airbnb</footer></figure>
+        <figure class="note rcq" style="--soft:var(--soft-pink)"><span class="stars">★★★★★</span><p>“Sometimes the best places are the ones you have to walk a little extra to find.”</p><footer>Shruti · Airbnb</footer></figure>
+        <figure class="note rcq" style="--soft:var(--soft-teal)"><span class="stars">★★★★★</span><p>“Diwan ji's kindness and amazing organic cooking made our stay. It felt less like a rental and more like a home.”</p><footer>Shreyas · Airbnb</footer></figure>
+        <figure class="note rcq" style="--soft:var(--soft-leaf)"><span class="stars">★★★★★</span><p>“You don't need a guided meditation podcast. This place does it for you.”</p><footer>Akriti · Airbnb</footer></figure>
+        <figure class="note rcq" style="--soft:var(--soft-sky)"><span class="stars">★★★★★</span><p>“Sitting and reading on the veranda with the Himalayan breeze is an experience by itself.”</p><footer>Tejaswini · Airbnb</footer></figure>
+        <figure class="note rcq" style="--soft:var(--soft-sun)"><span class="stars">★★★★★</span><p>“One of the most beautiful places in the Garhwal Himalayas, for silence, solitude and nature.”</p><footer>Daniele · Airbnb</footer></figure>
+        <figure class="note rcq" style="--soft:var(--soft-pink)"><span class="stars">★★★★★</span><p>“A rare place on Earth, for people who want to learn how to be happier from the inside.”</p><footer>Matteo · Workaway</footer></figure>
+        <figure class="note rcq" style="--soft:var(--soft-teal)"><span class="stars">★★★★★</span><p>“Loving someone isn't about making them comfortable. It's about helping them grow.”</p><footer>Wency · Workaway</footer></figure>
       </div>
+      <p class="swipe-hint" aria-hidden="true">Swipe for more →</p>
+      <div class="rv-cta"><a class="btn line" href="https://www.airbnb.co.in/rooms/13683627" target="_blank" rel="noopener">Read all 121 reviews on Airbnb ↗</a></div>
     </div>
   </section>
 
@@ -1296,17 +1256,12 @@ nav{display:flex;align-items:center;gap:.6rem}
         <li style="--c:var(--saffron)"><b>Walk down to Phidogi</b><span>A 1.1 km mountain trail, 20–30 minutes, past apple orchards, waterfalls and forest.</span></li>
         <li style="--c:var(--leaf)"><b>Arrive before dark</b><span>Check-in is 10 am to 6 pm. We can't check guests in after dark.</span></li>
       </ol>
-      <div class="tips">
-        <div class="tip"><h3>Travel light</h3><p>Bring rucksacks and shoulder bags, not suitcases. You'll carry them down the trail and back up.</p></div>
-        <div class="tip"><h3>Is the walk for you?</h3><p>It's moderate, but not suited to children under 8 or anyone with health problems who finds walking difficult.</p></div>
-        <div class="tip"><h3>Nearby</h3><p>Dhanaulti Eco Park 700 m · Surkanda Devi Temple 4.7 km · sunrise and sunset points close by.</p></div>
-      </div>
       <div class="faq">
-        <h3 class="sub-head" style="margin-top:3.5rem">Good to know</h3>
-        <p class="faq-note">Answers drawn from what guests describe in their reviews.</p>
+        <h3 class="sub-head" style="margin-top:2.5rem">Good to know</h3>
         <details><summary>How do I find the way?</summary><p>Don't rely on Google Maps for the last part. After you book, Amit sends clear directions and stays in touch until you arrive. There's a small shop at the start of the trail, and locals are happy to point the way.</p></details>
         <details><summary>Is there phone signal and internet?</summary><p>Recent guests say Jio and Airtel both work, and one guest held video calls on Airtel AirFiber. Older reviews found only some networks worked, so it's worth asking Amit before you come.</p></details>
         <details><summary>What is winter like?</summary><p>Cold and beautiful. Nights can drop to 1–3°C, the sun reaches the land from about 10:30 am to 3:30 pm, and evenings are spent around the fire. There are plenty of blankets, hot water and a geyser.</p></details>
+        <details><summary>Is the walk hard?</summary><p>It's a moderate 20–30 minute mountain trail. Wear good shoes. It isn't suited to children under 8 or anyone with health problems who finds walking difficult.</p></details>
         <details><summary>Can I get help with my luggage?</summary><p>Pack light in a rucksack if you can. If you need help, ask in advance: guests mention help being arranged on the trail, including a horse.</p></details>
         <details><summary>What food is served?</summary><p>Fresh, home-cooked Indian meals, mostly with vegetables from the farm. Guests mention non-veg being available too. You can also cook on the fire under the stars.</p></details>
         <details><summary>How can I care for the mountain?</summary><p>Allihies is in an eco-area. Water is brought here with real effort, so please use it with care. Keep noise low, carry your rubbish back out, and leave the trails as you found them.</p></details>
