@@ -755,6 +755,37 @@ header.top{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 }
 @media (prefers-reduced-motion:reduce){header.top,.mbar{transition:none}}
 
+/* ===== phone opening: heading on top, buttons beside the photo (like the laptop layout) ===== */
+@media (max-width:640px){
+  .hero{padding-block:1.4rem 2.2rem}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) 46%;grid-template-areas:"kick kick" "title title" "lede lede" "btns photo" "chips photo";column-gap:.9rem;row-gap:.9rem;align-items:start}
+  .hero-copy{display:contents}
+  .hero-copy > .kicker{grid-area:kick}
+  .hero h1{grid-area:title;font-size:clamp(2.1rem,9.5vw,2.6rem)}
+  .hero .lede{grid-area:lede;font-size:1rem;line-height:1.55}
+  .hero .btns{grid-area:btns;flex-direction:column;align-items:stretch;gap:.6rem;align-self:end}
+  .hero .btns .btn{justify-content:center;padding:.8rem .8rem;font-size:.92rem;text-align:center}
+  .hero .chips{grid-area:chips;flex-direction:column;align-items:flex-start;gap:.4rem}
+  .hero .chip{font-size:.8rem;padding:.35rem .7rem}
+  .hero .chip b{font-size:1rem}
+  .hero .chip:nth-child(3){display:none}
+  .collage{grid-area:photo;width:100%;margin:0;align-self:center}
+  .collage .stage{inset:7% 6% 6% 10%}
+  .chakra-col{left:-2%;width:14px}
+  .chakra-col li{width:8px;height:8px}
+  .sticker{width:40%;right:-10%;bottom:-8%}
+  .leaf-dot{width:18%}
+}
+
+@media (max-width:640px){
+  .lede-more{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) 54%}
+  .hero .btns .btn.line{display:none}
+  .hero .btns{align-self:center}
+  .hero .chips{align-self:start}
+}
+@media (max-width:360px){.mbar-amit{display:none}.hero .chip:nth-child(2){display:none}}
+
 /* ---------- 3D touches ---------- */
 .collage{perspective:1100px}
 .stage{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(5deg) rotateY(-12deg);animation:float3d 9s ease-in-out infinite}
@@ -833,7 +864,7 @@ header.top{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
       <div class="hero-copy">
         <span class="kicker">Dhanaulti · Lower Himalayas</span>
         <h1>Come home to your <em class="swash">soul<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C50 2, 120 2, 197 12" stroke="#FFC02E" stroke-width="7" fill="none" stroke-linecap="round"/></svg></em>, high in the mountains</h1>
-        <p class="lede">Allihies is a joyful healing home among apple orchards near Dhanaulti, two hours from Rishikesh. Meditate, heal, eat from the farm, sing by the fire and wake up to the snow peaks.</p>
+        <p class="lede">Allihies is a joyful healing home among apple orchards near Dhanaulti, two hours from Rishikesh.<span class="lede-more"> Meditate, heal, eat from the farm, sing by the fire and wake up to the snow peaks.</span></p>
         <div class="btns">
           <a class="btn sun" href="#paths">Find your path</a>
           <a class="btn line" href="https://www.airbnb.co.in/rooms/13683627" target="_blank" rel="noopener">Book on Airbnb ↗</a>
@@ -1356,7 +1387,7 @@ header.top{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 </main>
 
 <nav class="mbar" aria-label="Quick actions">
-  <a class="mbar-wa" href="https://wa.me/919682591203?text=Namaste%20Amit%2C%20I%20found%20Allihies%20and%20would%20love%20to%20know%20more." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp Amit</a>
+  <a class="mbar-wa" href="https://wa.me/919682591203?text=Namaste%20Amit%2C%20I%20found%20Allihies%20and%20would%20love%20to%20know%20more." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp<span class="mbar-amit"> Amit</span></a>
   <a class="mbar-air" href="https://www.airbnb.co.in/rooms/13683627" target="_blank" rel="noopener">Book on Airbnb ↗</a>
 </nav>
 
